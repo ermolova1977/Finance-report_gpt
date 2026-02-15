@@ -1,0 +1,330 @@
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Финансовый отчёт для собственников • 15.02.2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg:#0b1020; --card:#111a33; --card2:#0f1730; --text:#eef1ff; --muted:#aab1da;
+      --ok:#2dd4bf; --warn:#fbbf24; --bad:#fb7185; --accent:#60a5fa; --line:#1f2a4d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 600px at 20% 0%, #2a1b3d 0%, #18224a 18%, var(--bg) 55%);
+      line-height:1.35;
+    }
+    .wrap{max-width:1180px; margin:0 auto; padding:28px 18px 46px}
+    header{display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap}
+    .hero{padding:18px 18px; border:1px solid rgba(251,113,133,.38);
+      background:linear-gradient(180deg, rgba(251,113,133,.18), rgba(17,26,51,.72));
+      border-radius:22px; box-shadow:0 14px 30px rgba(0,0,0,.28)}
+    h1{margin:0; font-size:28px; letter-spacing:.2px}
+    .sub{margin-top:8px; color:var(--muted); font-size:14px}
+    .pill{display:inline-flex; gap:8px; align-items:center; padding:9px 12px; border-radius:999px;
+      border:1px solid var(--line); background:rgba(15,23,48,.62); color:var(--muted); font-size:13px}
+    .pill b{color:var(--text)}
+    .dot{width:10px; height:10px; border-radius:999px; display:inline-block}
+    .dot.bad{background:var(--bad)} .dot.warn{background:var(--warn)} .dot.ok{background:var(--ok)}
+    .grid{display:grid; gap:14px}
+    .kpis{grid-template-columns: repeat(12, 1fr); margin-top:14px}
+    .card{grid-column: span 3; padding:14px 14px; border-radius:18px; border:1px solid var(--line);
+      background:rgba(17,26,51,.74); box-shadow:0 10px 22px rgba(0,0,0,.22)}
+    .card h3{margin:0 0 6px; font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.6px; text-transform:uppercase}
+    .big{font-size:22px; font-weight:900}
+    .hint{margin-top:6px; color:var(--muted); font-size:12px}
+    .section{margin-top:18px; padding:18px; border-radius:22px; border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(17,26,51,.72), rgba(15,23,48,.70));}
+    .section h2{margin:0 0 10px; font-size:18px}
+    .cols{display:grid; grid-template-columns: 1.15fr .85fr; gap:14px}
+    .panel{padding:14px; border:1px solid var(--line); border-radius:18px; background:rgba(15,23,48,.58)}
+    .lead{font-size:15px; margin:0 0 8px}
+    .bullets{margin:0; padding-left:18px; color:var(--muted)}
+    .bullets li{margin:8px 0}
+    .flag{padding:12px 12px; border-radius:16px; border:1px solid rgba(251,113,133,.35); background:rgba(251,113,133,.08)}
+    .flag.warn{border-color: rgba(251,191,36,.35); background:rgba(251,191,36,.08)}
+    .flag.ok{border-color: rgba(45,212,191,.35); background:rgba(45,212,191,.07)}
+    .flag b{color:var(--text)}
+    .meta{color:var(--muted); font-size:12px; margin-top:6px}
+    .charts{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    canvas{width:100% !important; height:290px !important}
+    .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+    .btn{cursor:pointer; padding:10px 12px; border-radius:12px; border:1px solid var(--line);
+      background:rgba(17,26,51,.80); color:var(--text); font-weight:900}
+    .btn.active{outline:2px solid rgba(251,113,133,.62);}
+    .note{color:var(--muted); font-size:12px; margin-top:10px}
+    .footer{margin-top:14px; color:var(--muted); font-size:12px}
+    @media (max-width: 980px) {
+      .card{grid-column: span 6} .cols{grid-template-columns:1fr} .charts{grid-template-columns:1fr}
+      canvas{height:260px !important}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hero">
+      <h1>🚨 Финансовый отчёт для собственников • 15 февраля 2026</h1>
+      <div class="sub">CFO · стратегическая диагностика. Тон: честно, резко, по делу — потому что на кону капитал и контроль над активами.</div>
+      <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+        <span class="pill"><span class="dot bad"></span> Статус: <b style="color:var(--bad)">критично, но обратимо</b></span>
+        <span class="pill">Остаток ДС: <b>1,6 млн ₽</b></span>
+        <span class="pill">Кредиторка: <b>119,4 млн ₽</b> (приор.1: <b style="color:var(--warn)">77,1 млн ₽</b>)</span>
+        <span class="pill">Эскроу: <b>839,0 млн ₽</b> (заморожено до готовности)</span>
+      </div>
+    </div>
+    <div class="panel" style="min-width:300px; max-width:420px">
+      <div class="lead"><b>Ключевой тезис</b></div>
+      <p style="margin:0; color:var(--muted)">
+        Кризис — управленческий, а не рыночный: деньги ПФ не конвертированы в физическую готовность.
+        Банк поверит только в бетон, а не в презентации.
+      </p>
+      <div style="margin-top:10px">
+        <span class="pill"><span class="dot warn"></span> Цель 30 дней: <b>+3–5% готовности</b> по критическому пути</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid kpis">
+    <div class="card">
+      <h3>Общий долг (ПФ + кредиторы)</h3>
+      <div class="big">1 175,0 млн ₽</div>
+      <div class="hint">Сжимает свободу манёвра</div>
+    </div>
+    <div class="card">
+      <h3>Лимит ПФ</h3>
+      <div class="big">1 055,8 млн ₽</div>
+      <div class="hint">Выбрано: <b>863,6 млн ₽</b></div>
+    </div>
+    <div class="card">
+      <h3>Остаток лимита ПФ</h3>
+      <div class="big">192,2 млн ₽</div>
+      <div class="hint">Но доступ ограничен банком</div>
+    </div>
+    <div class="card">
+      <h3>Нецелевое использование ПФ</h3>
+      <div class="big" style="color:var(--bad)">190,4 млн ₽</div>
+      <div class="hint">Сигнал банку: контроль утрачен</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>1) Красные флаги — то, что нельзя игнорировать</h2>
+    <div class="cols">
+      <div class="panel">
+        <p class="lead"><b>Ситуация критическая, но обратимая — если действовать как инвестфонд</b></p>
+        <ul class="bullets">
+          <li><b>Ликвидность:</b> денег на счетах <b style="color:var(--bad)">1,6 млн ₽</b> — это уровень «зарплата/охрана/электричество».</li>
+          <li><b>Кредиторка:</b> 119,4 млн ₽ — уже «молчаливый кредит» от подрядчиков. Приоритет‑1 77,1 млн ₽ — критические платежи.</li>
+          <li><b>ПФ:</b> банк заморозил выборку из‑за нецелевого использования (190,4 млн ₽).</li>
+          <li><b>Стройготовность:</b> Молодёжный ~32,5%, Донецкий ~27,5% — ниже порогов для доступа к эскроу.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="grid" style="gap:10px">
+          <div class="flag bad">
+            <b>Денег нет даже на ближайшую неделю</b>
+            <div class="meta">Остаток ДС 1,6 млн ₽ при приоритете‑1 77,1 млн ₽.</div>
+          </div>
+          <div class="flag bad">
+            <b>Банк заблокировал «последний ресурс»</b>
+            <div class="meta">Остаток лимита ПФ 192,2 млн ₽ без физпрогресса не выдадут.</div>
+          </div>
+          <div class="flag warn">
+            <b>Эскроу наполнен, но недоступен</b>
+            <div class="meta">На эскроу 839,0 млн ₽ — деньги есть, но «за стеклом» до готовности 30/50/70%.</div>
+          </div>
+          <div class="flag warn">
+            <b>Риск команды</b>
+            <div class="meta">Просрочка зарплаты ~1 месяц → уход ключевых людей = ускоритель коллапса.</div>
+          </div>
+          <div class="flag ok">
+            <b>Проекты прибыльны — проблема в исполнении</b>
+            <div class="meta">Прибыль останется «на бумаге», если не завершить стройку.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2) Диагностика денег: где «протечка»</h2>
+    <div class="charts">
+      <div class="panel">
+        <div class="lead"><b>Кредиторка по приоритетам</b></div>
+        <canvas id="chartAP"></canvas>
+        <div class="note">Приоритет‑1 — это «пожар». Его нельзя тушить обещаниями.</div>
+      </div>
+      <div class="panel">
+        <div class="lead"><b>Проектное финансирование: выборка</b></div>
+        <canvas id="chartPF"></canvas>
+        <div class="note">Остаток лимита — последний рычаг, но банк потребует доказательства контроля.</div>
+      </div>
+    </div>
+    <div class="charts" style="margin-top:14px">
+      <div class="panel">
+        <div class="lead"><b>Куда ушли деньги ПФ</b></div>
+        <canvas id="chartPFSpend"></canvas>
+        <div class="note">Для банка «отвлечено» = красная карточка. Чтобы вернуть доверие — нужен бетон + дисциплина.</div>
+      </div>
+      <div class="panel">
+        <div class="lead"><b>Продажи и эскроу: где деньги уже в системе</b></div>
+        <canvas id="chartEscrow"></canvas>
+        <div class="note">Эскроу — это не ликвидность, пока готовность ниже порогов.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3) Портфель: продажи vs остаток, готовность vs доступ к деньгам</h2>
+    <div class="charts">
+      <div class="panel">
+        <div class="lead"><b>Продано м² vs остаток</b></div>
+        <canvas id="chartSalesM2"></canvas>
+      </div>
+      <div class="panel">
+        <div class="lead"><b>Готовность (интегрально)</b></div>
+        <canvas id="chartReady"></canvas>
+        <div class="note">Порог 30% — «ключ» к первым раскрытиям. Ниже порога — эскроу мёртвый груз.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>4) Сценарии развития: выберите — и увидите последствия</h2>
+    <div class="panel">
+      <div class="controls">
+        <button class="btn active" data-scn="base">Сейчас</button>
+        <button class="btn" data-scn="turnaround">Антикризис 30 дней</button>
+        <button class="btn" data-scn="drift">Инерция</button>
+        <button class="btn" data-scn="stress">Стресс</button>
+      </div>
+      <div style="margin-top:12px" class="grid kpis" id="scnKpis"></div>
+      <div class="note">
+        Это не «прогноз» — это управленческий выбор. Единственный сценарий, где капитал защищён — <b>антикризис с полномочиями</b>.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>5) Безальтернативные действия собственников (7 дней)</h2>
+    <div class="panel">
+      <ol class="bullets" style="padding-left:18px">
+        <li><b>Назначить внешнего антикризисного руководителя стройки</b> до <b>20.02.2026</b> с полными полномочиями.</li>
+        <li><b>13‑недельный ДДС</b> + матрица задолженности и график выплат приоритета‑1.</li>
+        <li><b>ТОП‑10 кредиторов:</b> реструктуризация и фиксация моратория на санкции/остановку работ.</li>
+        <li><b>Пакет в банк:</b> фактическая готовность, критический путь, контроль целевого использования, еженедельный отчёт.</li>
+        <li><b>Команда:</b> график частичных выплат + ежедневная коммуникация (чтобы не потерять людей).</li>
+      </ol>
+      <div class="footer">
+        Если решение принято — шанс высокий. Если нет — следующий отчёт будет готовить внешний управляющий.
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const DATA = {"k": {"report_date": "2026-02-15", "cash_mln": 1.59, "ap_total_mln": 119.4, "ap_p1_mln": 77.1, "ap_p2_mln": 12.4, "ap_p3_mln": 29.9, "debt_total_mln": 1175.0, "pf_limit_mln": 1055.8, "pf_drawn_mln": 863.6, "pf_undrawn_mln": 192.2, "pf_misuse_mln": 190.4, "pf_cmr_mln": 459.3, "pf_admin_mln": 213.9, "pf_divert_mln": 190.4, "escrow_total_mln": 839.0, "ready_mol_pct": 32.5, "ready_don_pct": 27.5, "stress_need_low_mln": 100, "stress_need_high_mln": 120}, "ap": [{"label": "Приоритет 1", "value": 77.1}, {"label": "Приоритет 2", "value": 12.4}, {"label": "Приоритет 3", "value": 29.9}], "pf_usage": [{"label": "Выбрано", "value": 863.6}, {"label": "Остаток лимита", "value": 192.2}], "pf_spend": [{"label": "СМР по назначению", "value": 459.3}, {"label": "Управленч./хоз. расходы", "value": 213.9}, {"label": "Отвлечено не по назначению", "value": 190.4}], "sales_m2": [{"project": "ЖК Молодёжный", "sold": 3732, "remain": 1385}, {"project": "ЖК Донецкий", "sold": 2960, "remain": 1335}], "escrow": [{"project": "ЖК Молодёжный", "escrow": 452.8, "contracts": 475.5}, {"project": "ЖК Донецкий", "escrow": 385.9, "contracts": 460.9}], "readiness": [{"project": "ЖК Молодёжный, 1 очередь", "ready": 32.5, "left": 67.5}, {"project": "ЖК Донецкий, 3 очередь", "ready": 27.5, "left": 72.5}], "scenarios": {"base": {"name": "Текущая траектория (сейчас)", "cash_mln": 1.59, "ap_total_mln": 119.4, "pf_access": "заморожено", "need_mln": 0, "tag": "критично"}, "turnaround": {"name": "Антикризис (30 дней)", "cash_mln": 10.0, "ap_total_mln": 88.56, "pf_access": "разморожено частично", "need_mln": 0, "tag": "обратимо"}, "drift": {"name": "Инерция (без смены управления)", "cash_mln": 0.5, "ap_total_mln": 149.25, "pf_access": "заморожено", "need_mln": 25, "tag": "коллапс"}, "stress": {"name": "Стресс (−30% продажи, +15% себестоимость)", "cash_mln": 0.5, "ap_total_mln": 161.19000000000003, "pf_access": "заморожено/ограничено", "need_mln": 110.0, "tag": "банкротство"}}};
+
+  const fmt = {
+    mln: (x) => new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1, maximumFractionDigits:1}).format(x) + ' млн ₽',
+    pct: (x) => (x).toFixed(1).replace('.', ',') + '%'
+  };
+
+  // AP chart
+  new Chart(document.getElementById('chartAP'), {
+    type:'doughnut',
+    data:{
+      labels: DATA.ap.map(d=>d.label),
+      datasets:[{ data: DATA.ap.map(d=>d.value), borderWidth:1 }]
+    },
+    options:{ plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:(c)=> `${c.label}: ${fmt.mln(c.raw)}`}} }, cutout:'62%'}
+  });
+
+  // PF usage chart
+  new Chart(document.getElementById('chartPF'), {
+    type:'doughnut',
+    data:{ labels: DATA.pf_usage.map(d=>d.label), datasets:[{ data: DATA.pf_usage.map(d=>d.value), borderWidth:1 }] },
+    options:{ plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:(c)=> `${c.label}: ${fmt.mln(c.raw)}`}} }, cutout:'62%'}
+  });
+
+  // PF spend chart
+  new Chart(document.getElementById('chartPFSpend'), {
+    type:'bar',
+    data:{
+      labels: DATA.pf_spend.map(d=>d.label),
+      datasets:[{ label:'млн ₽', data: DATA.pf_spend.map(d=>d.value), borderWidth:1 }]
+    },
+    options:{ plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(c)=> `${fmt.mln(c.raw)}`}} }, scales:{ y:{ beginAtZero:true } } }
+  });
+
+  // Escrow chart
+  new Chart(document.getElementById('chartEscrow'), {
+    type:'bar',
+    data:{
+      labels: DATA.escrow.map(d=>d.project),
+      datasets:[
+        { label:'Договоров, млн ₽', data: DATA.escrow.map(d=>d.contracts), borderWidth:1 },
+        { label:'Эскроу, млн ₽', data: DATA.escrow.map(d=>d.escrow), borderWidth:1 },
+      ]
+    },
+    options:{ plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:(c)=> `${c.dataset.label}: ${fmt.mln(c.raw)}`}} }, scales:{ y:{ beginAtZero:true } } }
+  });
+
+  // Sales m2
+  new Chart(document.getElementById('chartSalesM2'), {
+    type:'bar',
+    data:{
+      labels: DATA.sales_m2.map(d=>d.project),
+      datasets:[
+        { label:'Продано, м²', data: DATA.sales_m2.map(d=>d.sold), borderWidth:1 },
+        { label:'Остаток, м²', data: DATA.sales_m2.map(d=>d.remain), borderWidth:1 },
+      ]
+    },
+    options:{ plugins:{ legend:{position:'top'} }, scales:{ y:{ beginAtZero:true } } }
+  });
+
+  // Readiness chart
+  new Chart(document.getElementById('chartReady'), {
+    type:'bar',
+    data:{
+      labels: DATA.readiness.map(d=>d.project),
+      datasets:[
+        { label:'Готово, %', data: DATA.readiness.map(d=>d.ready), borderWidth:1 },
+        { label:'Осталось, %', data: DATA.readiness.map(d=>d.left), borderWidth:1 },
+      ]
+    },
+    options:{ plugins:{ legend:{position:'top'} }, scales:{ y:{ beginAtZero:true, max:100 } } }
+  });
+
+  // Scenarios UI
+  function renderScenario(key){
+    const s = DATA.scenarios[key];
+    const items = [
+      { title:'Остаток ДС', value: fmt.mln(s.cash_mln), hint:'Непрерывность деятельности' },
+      { title:'Кредиторка (итого)', value: fmt.mln(s.ap_total_mln), hint:'Давление подрядчиков/остановка работ' },
+      { title:'Доступ к ПФ', value: s.pf_access, hint:'Рычаг продолжения СМР' },
+      { title:'Доп. потребность', value: s.need_mln ? fmt.mln(s.need_mln) : '—', hint:'Финансирование/докапитализация' },
+    ];
+    const wrap = document.getElementById('scnKpis'); wrap.innerHTML='';
+    for(const it of items){
+      const div = document.createElement('div');
+      div.className='card';
+      div.innerHTML = `<h3>${it.title}</h3><div class="big">${it.value}</div><div class="hint">${it.hint}</div>`;
+      wrap.appendChild(div);
+    }
+  }
+
+  document.querySelectorAll('.btn[data-scn]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.btn[data-scn]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderScenario(btn.dataset.scn);
+    });
+  });
+  renderScenario('base');
+</script>
+</body>
+</html>
